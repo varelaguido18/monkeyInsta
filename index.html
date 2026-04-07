@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@lu_cash_thmonkey • Instagram</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fafafa;
+      color: #262626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #fafafa; }
+    .page { max-width: 490px; margin: 0 auto; padding: 18px 16px 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #dbdbdb; background: #fff; position: sticky; top: 0; z-index: 10; }
+    .topbar h1 { margin: 0; font-size: 1.2rem; letter-spacing: -.04em; }
+    .topbar .icons { display: flex; gap: 14px; }
+    .topbar .icon { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #fafafa; color: #262626; font-size: 14px; }
+    .profile-card { background: #fff; border: 1px solid #dbdbdb; border-radius: 14px; padding: 18px; margin: 18px 0; }
+    .profile-row { display: flex; gap: 18px; align-items: center; }
+    .avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid transparent; }
+    .profile-info { flex: 1; }
+    .profile-header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .username { font-size: 1.1rem; font-weight: 600; }
+    .verified { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: #0095f6; color: #fff; border-radius: 50%; font-size: 0.85rem; margin-left: 4px; }
+    .private-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: #efefef; border-radius: 999px; font-size: 0.85rem; margin-top: 6px; }
+    .counts { display: flex; gap: 18px; margin: 12px 0; font-size: 0.95rem; }
+    .counts span { font-weight: 600; }
+    .follow-btn { width: 100%; max-width: 240px; padding: 10px 14px; border: none; border-radius: 8px; background: #0095f6; color: #fff; font-weight: 700; cursor: pointer; transition: background .2s ease; }
+    .follow-btn.requested { background: #f2f2f2; color: #262626; }
+    .follow-btn:disabled { cursor: default; opacity: 0.85; }
+    .bio { margin: 10px 0 0; font-size: 0.93rem; line-height: 1.5; color: #262626; }
+    .private-note { margin: 0 0 18px; padding: 16px; background: #fff; border: 1px solid #dbdbdb; border-radius: 14px; text-align: center; font-size: 0.95rem; }
+    .status-message { margin-top: 12px; color: #262626; font-size: 0.92rem; min-height: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .post { position: relative; overflow: hidden; border-radius: 8px; height: 0; padding-bottom: 100%; background: #000; }
+    .post img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1.2px); transform: scale(1.04); }
+    .overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; background: rgba(0,0,0,0.45); color: #fff; font-weight: 600; font-size: 0.95rem; }
+    .footer { margin-top: 18px; text-align: center; font-size: 0.82rem; color: #8e8e8e; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="logo">Instagram</div>
+      <div class="icons">
+        <div class="icon">+</div>
+        <div class="icon">✉</div>
+      </div>
+    </header>
+
+    <section class="profile-card">
+      <div class="profile-row">
+        <img class="avatar" src="monkey.jpg" alt="@lu_cash_thmonkey profile photo">
+        <div class="profile-info">
+          <div class="profile-header">
+            <span class="username">@lu_cash_thmonkey</span>
+            <span class="verified">✔</span>
+          </div>
+          <div class="private-pill">Private account</div>
+          <div class="counts">
+            <span>1</span> posts
+            <span>938</span> followers
+            <span>402</span> following
+          </div>
+          <button id="followBtn" class="follow-btn">Follow</button>
+          <div class="status-message" id="statusMessage">This account is private. Follow to request access.</div>
+          <p class="bio">🐒 Welcome to the jungle. Exclusive content for followers only. Tap follow to send a request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="private-note">
+      Private account • Only approved followers can see the feed.
+    </section>
+
+    <div class="grid">
+      <div class="post"><img src="monkey.jpg" alt="Post image"><div class="overlay">Private post</div></div>
+      <div class="post"><img src="monkey.jpg" alt="Post image"><div class="overlay">Private post</div></div>
+      <div class="post"><img src="monkey.jpg" alt="Post image"><div class="overlay">Private post</div></div>
+    </div>
+
+    <div class="footer">Click <strong>Follow</strong> to send a request and make it feel like a real private Instagram profile.</div>
+  </div>
+
+  <script>
+    const followBtn = document.getElementById('followBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    followBtn.addEventListener('click', () => {
+      followBtn.textContent = 'Requested';
+      followBtn.classList.add('requested');
+      followBtn.disabled = true;
+      statusMessage.textContent = 'Follow request sent. Wait for approval to see the feed.';
+    });
+  </script>
+</body>
+</html>
